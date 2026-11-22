@@ -2,29 +2,253 @@
 
 # Claude Tools
 
-Six Claude Code skills and four subagents, extracted from real day-to-day use. Plain Markdown, no installer, no dependencies.
+![Free](https://img.shields.io/badge/price-free-2EA44F) ![No installer](https://img.shields.io/badge/installer-not_needed-1D3A5E) ![No dependencies](https://img.shields.io/badge/dependencies-none-0B3A6F) ![Local only](https://img.shields.io/badge/runs-on_your_computer-9C3D00)
 
-## Skills
+**Six skills and four agents for Claude Code, taken from real daily use.** Plain Markdown files. No installer, no dependencies, nothing leaves your computer.
 
-| Logo | Name | Folder | What it does | Use it when | Invoke |
-|---|---|---|---|---|---|
-| <img src="assets/daily-project-brief.svg" width="44"> | **Dawnbrief** | `daily-project-brief` | 5-line status of every project, sorted by urgency | Morning check-in across many tools | `/daily-project-brief` |
-| <img src="assets/grep-audit-callers.svg" width="44"> | **Callsweep** | `grep-audit-callers` | Finds every caller before you edit shared code | Before changing a function, API or module | `/grep-audit-callers` |
-| <img src="assets/release-checklist.svg" width="44"> | **Launchpad** | `release-checklist` | Release gate: versions, installer, update feed | Before shipping an installer or build | `/release-checklist` |
-| <img src="assets/secrets-hygiene-check.svg" width="44"> | **Vaultguard** | `secrets-hygiene-check` | Zero-secrets scan before commit or release | Before every commit or publish | `/secrets-hygiene-check` |
-| <img src="assets/system-upgrade.svg" width="44"> | **Overhaul** | `system-upgrade` | End-to-end app upgrade across 10 dimensions | Upgrade a web, Electron or Chrome-extension app | `/system-upgrade` |
-| <img src="assets/local-designer.svg" width="44"> | **Pixelhearth** | `local-designer` | Free local marketing graphics, no paid API | Banners, posts, stories in your brand colors | `/local-designer` |
+[עברית](README.he.md)
 
-## Agents
+## In 30 seconds
 
-| Logo | Name | File | What it does | Use it when | Delegate to |
-|---|---|---|---|---|---|
-| <img src="assets/page-upgrader.svg" width="44"> | **Pagesmith** | `page-upgrader` | Rebuilds one page or module end to end | Upgrade a single screen such as /calendar | `page-upgrader` |
-| <img src="assets/system-upgrader.svg" width="44"> | **Foreman** | `system-upgrader` | Plans and runs the full upgrade with commits per sprint | Whole-app upgrade, sprint by sprint | `system-upgrader` |
-| <img src="assets/tool-standards-audit.svg" width="44"> | **Plumbline** | `tool-standards-audit` | Audits one tool against your standards doc using real code | Standards check for one project | `tool-standards-audit` |
-| <img src="assets/upgrade-evaluator.svg" width="44"> | **Skeptic** | `upgrade-evaluator` | Independent scorer: opens the app and checks every claim | Second opinion on an upgrade | `upgrade-evaluator` |
+| | |
+|---|---|
+| **What is it?** | Ready-made helpers for software work: check callers, scan for secrets, gate a release, upgrade an app, make graphics. |
+| **Price** | **Free.** No account, no paid API. Pixelhearth makes images locally, so it costs nothing per image. |
+| **What you need** | [Claude Code](https://claude.com/claude-code) (has its own Anthropic plan). Python 3 only for Overhaul. |
 
-**Skill vs agent:** a skill loads into your current chat. An agent is a named sub-session with its own tools that returns a report.
+<img src="assets/how-it-works.svg" alt="How every skill and agent works">
+
+## Install (2 minutes)
+
+There is no installer. You copy files into your Claude Code folder. Skill = a folder. Agent = one `.md` file.
+
+**Install everything (Windows PowerShell):**
+
+```powershell
+git clone https://github.com/ofirshudari1-ship-it/claude-tools
+New-Item -ItemType Directory -Force "$HOME\.claude\skills","$HOME\.claude\agents" | Out-Null
+Copy-Item claude-tools\skills\* "$HOME\.claude\skills" -Recurse -Force
+Copy-Item claude-tools\agents\* "$HOME\.claude\agents" -Force
+```
+
+**Install everything (Mac / Linux):**
+
+```bash
+git clone https://github.com/ofirshudari1-ship-it/claude-tools
+mkdir -p ~/.claude/skills ~/.claude/agents
+cp -r claude-tools/skills/* ~/.claude/skills/
+cp claude-tools/agents/* ~/.claude/agents/
+```
+
+**Only one item?** Copy just that folder or file (each card below shows which). Overhaul needs Foreman and Skeptic too. Copy the whole `system-upgrade` folder, not only `SKILL.md`.
+
+Then start a new Claude Code session. Type the `/name` of a skill, or ask Claude to use the agent by name.
+
+## The 6 skills
+
+### Dawnbrief
+
+<img src="assets/cards/daily-project-brief.svg" alt="Dawnbrief card">
+
+**What it does:** A 5-line status of every project, most urgent first.
+
+**Use it when:** Morning check-in across many tools
+
+**How it works**
+
+1. Reads each project's CHANGELOG, version files and your standards doc.
+2. Flags what is stuck, stale or needs attention.
+3. Prints a short brief per project, most urgent on top.
+
+**Works with:** Your project folders, CHANGELOG.md, version files
+
+**Install:** `copy skills/daily-project-brief to ~/.claude/skills/`
+
+**Run:** `/daily-project-brief`
+
+### Callsweep
+
+<img src="assets/cards/grep-audit-callers.svg" alt="Callsweep card">
+
+**What it does:** Finds every caller before you change shared code.
+
+**Use it when:** Before changing a function, API or module
+
+**How it works**
+
+1. You name the function, API or type you want to change.
+2. It searches the whole project tree, not only the defining file.
+3. You get every caller marked: no change, needs update, or dead code. Before any edit.
+
+**Works with:** Your project files, grep (built in)
+
+**Install:** `copy skills/grep-audit-callers to ~/.claude/skills/`
+
+**Run:** `/grep-audit-callers`
+
+### Launchpad
+
+<img src="assets/cards/release-checklist.svg" alt="Launchpad card">
+
+**What it does:** A release gate: versions, installer and update feed all checked.
+
+**Use it when:** Before shipping an installer or build
+
+**How it works**
+
+1. Checks the version matches everywhere: package, installer name, About screen, CHANGELOG.
+2. Checks the installer was really rebuilt and the update-feed files were uploaded.
+3. Gives a pass/fail list. Uses your own RELEASE-CHECKLIST.md if you have one.
+
+**Works with:** Your project files, electron-builder (optional)
+
+**Install:** `copy skills/release-checklist to ~/.claude/skills/`
+
+**Run:** `/release-checklist`
+
+### Vaultguard
+
+<img src="assets/cards/secrets-hygiene-check.svg" alt="Vaultguard card">
+
+**What it does:** A zero-secrets scan before every commit or release.
+
+**Use it when:** Before every commit or publish
+
+**How it works**
+
+1. Scans source for API keys, tokens, passwords and connection strings.
+2. Checks .gitignore and that config comes from environment variables.
+3. Stops and reports on any real finding.
+
+**Works with:** Your project files, Git (optional)
+
+**Install:** `copy skills/secrets-hygiene-check to ~/.claude/skills/`
+
+**Run:** `/secrets-hygiene-check`
+
+### Overhaul
+
+<img src="assets/cards/system-upgrade.svg" alt="Overhaul card">
+
+**What it does:** Upgrades an existing app end to end across 10 dimensions.
+
+**Use it when:** Upgrade a web, Electron or Chrome-extension app
+
+**How it works**
+
+1. A scanner script plus a live browser check find the problems.
+2. A report scores RTL, mobile, accessibility, design, UX, forms, speed, setup, AI and code health.
+3. A sprint plan runs, then a skeptic checks every claim. Needs Foreman and Skeptic.
+
+**Works with:** Python 3, Playwright or Chrome DevTools, Git
+
+**Install:** `copy skills/system-upgrade to ~/.claude/skills/`
+
+**Run:** `/system-upgrade`
+
+### Pixelhearth
+
+<img src="assets/cards/local-designer.svg" alt="Pixelhearth card">
+
+**What it does:** Free marketing graphics made on your own computer. No paid image API.
+
+**Use it when:** Banners, posts and stories in your brand colors
+
+**How it works**
+
+1. Reads your brand colors, font and logo from your project files.
+2. Builds SVG/HTML and renders it locally with sharp and headless Chrome.
+3. You get PNG banners, posts and stories. Zero cost per image.
+
+**Works with:** sharp (Node), Chrome, Bloom (optional, read-only)
+
+**Install:** `copy skills/local-designer to ~/.claude/skills/`
+
+**Run:** `/local-designer`
+
+## The 4 agents
+
+### Pagesmith
+
+<img src="assets/cards/page-upgrader.svg" alt="Pagesmith card">
+
+**What it does:** Rebuilds one page or module end to end.
+
+**Use it when:** Upgrade a single screen such as /calendar
+
+**How it works**
+
+1. Researches what a page of this type should contain.
+2. Finds the missing features and UX gaps.
+3. Rebuilds the page and verifies it in a browser.
+
+**Works with:** Browser tool (Playwright, Chrome DevTools), Web search
+
+**Install:** `copy agents/page-upgrader.md to ~/.claude/agents/`
+
+**Ask Claude:** "Use the page-upgrader agent on this project"
+
+### Foreman
+
+<img src="assets/cards/system-upgrader.svg" alt="Foreman card">
+
+**What it does:** Plans and runs a full app upgrade, sprint by sprint.
+
+**Use it when:** Whole-app upgrade, sprint by sprint
+
+**How it works**
+
+1. Scans the app: web, Next/React, Electron or Chrome extension.
+2. Plans sprints, each with a measurable goal.
+3. Executes with one commit per sprint and before/after screenshots.
+
+**Works with:** Git, Browser tool, Python 3
+
+**Install:** `copy agents/system-upgrader.md to ~/.claude/agents/`
+
+**Ask Claude:** "Use the system-upgrader agent on this project"
+
+### Plumbline
+
+<img src="assets/cards/tool-standards-audit.svg" alt="Plumbline card">
+
+**What it does:** Audits one tool against your own standards document.
+
+**Use it when:** A standards check for one project
+
+**How it works**
+
+1. Reads your standards document.
+2. Inspects the tool's real code, not its README.
+3. Reports findings with evidence, syncs versions, updates the tool's audit file.
+
+**Works with:** Your project files
+
+**Install:** `copy agents/tool-standards-audit.md to ~/.claude/agents/`
+
+**Ask Claude:** "Use the tool-standards-audit agent on this project"
+
+### Skeptic
+
+<img src="assets/cards/upgrade-evaluator.svg" alt="Skeptic card">
+
+**What it does:** An independent scorer that checks every claim of an upgrade.
+
+**Use it when:** A second opinion on an upgrade
+
+**How it works**
+
+1. Reads the upgrade plan and report.
+2. Runs the scanner and opens the app in a browser.
+3. Checks each sprint goal and scores 10 dimensions from 1 to 10, with evidence. Read-only.
+
+**Works with:** Browser tool, Python 3
+
+**Install:** `copy agents/upgrade-evaluator.md to ~/.claude/agents/`
+
+**Ask Claude:** "Use the upgrade-evaluator agent on this project"
+
+**Skill vs agent:** a skill loads into your current chat. An agent is a named helper with its own session and tools that returns a report.
 
 ---
 
