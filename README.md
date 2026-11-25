@@ -20,7 +20,9 @@
 
 ## Install (2 minutes)
 
-There is no installer. You copy files into your Claude Code folder. Skill = a folder. Agent = one `.md` file.
+**Want everything at once** (this set plus the 5 [digi-plugins](https://github.com/ofirshudari1-ship-it/digi-plugins))? One command: [install everything](https://github.com/ofirshudari1-ship-it/digi-plugins#install-everything-in-one-command).
+
+Otherwise, there is no installer. You copy files into your Claude Code folder. Skill = a folder. Agent = one `.md` file.
 
 **Install everything (Windows PowerShell):**
 

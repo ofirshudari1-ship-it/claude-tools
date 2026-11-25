@@ -22,7 +22,9 @@
 
 ## התקנה (2 דקות)
 
-אין מתקין. מעתיקים קבצים לתיקיית Claude Code. סקיל = תיקייה. סוכן = קובץ `.md` אחד.
+**רוצים הכול בבת אחת** (גם הפלאגינים של [digi-plugins](https://github.com/ofirshudari1-ship-it/digi-plugins))? פקודה אחת: [התקנה מלאה](https://github.com/ofirshudari1-ship-it/digi-plugins#install-everything-in-one-command).
+
+אחרת, אין מתקין. מעתיקים קבצים לתיקיית Claude Code. סקיל = תיקייה. סוכן = קובץ `.md` אחד.
 
 **להתקין הכול (Windows PowerShell):**
 
