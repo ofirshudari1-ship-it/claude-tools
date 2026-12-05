@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 570" width="1000" height="570" role="img" aria-label="Social card">
+<rect width="1000" height="570" rx="28" fill="#10243E"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" x="40" y="34" width="120" height="120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B2A78"/><stop offset="1" stop-color="#7E57C2"/></linearGradient></defs><rect width="120" height="120" rx="26" fill="url(#g)"/><path d="M32 40 H88 M32 60 H88 M32 80 H70" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>
+<text x="188" y="62" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#FFB74D">AGENT · social</text>
+<text x="188" y="106" font-family="Segoe UI,Arial,sans-serif" font-size="44" font-weight="800" fill="#fff">Social</text>
+<text x="188" y="138" font-family="Segoe UI,Arial,sans-serif" font-size="20" fill="#C9D6E6">Publishes and schedules organic posts, never on Shabbat.</text>
+<rect x="790" y="34" width="170" height="40" rx="20" fill="#2EA44F"/><text x="875" y="60" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="800" fill="#fff">100% FREE</text>
+<text x="40" y="200" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#FFB74D">HOW IT WORKS</text>
+<rect x="40" y="214" width="293" height="165" rx="18" fill="#fff" opacity=".97"/>
+<circle cx="76" cy="250" r="19" fill="#0B3A6F"/><text x="76" y="257" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="800" fill="#fff">1</text>
+<text x="62" y="292" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#10243E">Takes finished text and</text>
+<text x="62" y="316" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#10243E">images.</text>
+<text x="343" y="304" text-anchor="middle" font-size="16" fill="#FFB74D">&#9654;</text>
+<rect x="353" y="214" width="293" height="165" rx="18" fill="#fff" opacity=".97"/>
+<circle cx="389" cy="250" r="19" fill="#0B3A6F"/><text x="389" y="257" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="800" fill="#fff">2</text>
+<text x="375" y="292" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#10243E">Schedules on Facebook,</text>
+<text x="375" y="316" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#10243E">Instagram, LinkedIn,</text>
+<text x="375" y="340" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#10243E">YouTube.</text>
+<text x="656" y="304" text-anchor="middle" font-size="16" fill="#FFB74D">&#9654;</text>
+<rect x="666" y="214" width="293" height="165" rx="18" fill="#fff" opacity=".97"/>
+<circle cx="702" cy="250" r="19" fill="#0B3A6F"/><text x="702" y="257" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="800" fill="#fff">3</text>
+<text x="688" y="292" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#10243E">Checks the Shabbat window</text>
+<text x="688" y="316" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#10243E">first.</text>
+<text x="40" y="410" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#FFB74D">WORKS WITH</text>
+<rect x="40" y="422" width="228" height="34" rx="17" fill="#1D3A5E"/><text x="154.0" y="444" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#fff">Composio or social MCP</text>
+<rect x="40" y="512" width="920" height="42" rx="10" fill="#0A1626"/><text x="58" y="539" font-family="Consolas,Menlo,monospace" font-size="15" fill="#7EE787">$ copy agents/social.md to ~/.claude/agents/</text>
+</svg>

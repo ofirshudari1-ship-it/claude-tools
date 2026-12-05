@@ -4,7 +4,7 @@
 
 ![Free](https://img.shields.io/badge/price-free-2EA44F) ![No installer](https://img.shields.io/badge/installer-not_needed-1D3A5E) ![No dependencies](https://img.shields.io/badge/dependencies-none-0B3A6F) ![Local only](https://img.shields.io/badge/runs-on_your_computer-9C3D00)
 
-**Six skills and four agents for Claude Code, taken from real daily use.** Plain Markdown files. No installer, no dependencies, nothing leaves your computer.
+**25 skills and 19 agents for Claude Code, taken from real daily use.** Plain Markdown files. No installer, no dependencies, nothing leaves your computer.
 
 [עברית](README.he.md)
 
@@ -12,7 +12,7 @@
 
 | | |
 |---|---|
-| **What is it?** | Ready-made helpers for software work: check callers, scan for secrets, gate a release, upgrade an app, make graphics. |
+| **What is it?** | Ready-made helpers for software work (check callers, scan for secrets, gate a release, upgrade an app, make graphics) and for running a small business (content, SEO, social, sites, automation). |
 | **Price** | **Free.** No account, no paid API. Pixelhearth makes images locally, so it costs nothing per image. |
 | **What you need** | [Claude Code](https://claude.com/claude-code) (has its own Anthropic plan). Python 3 only for Overhaul. |
 
@@ -254,6 +254,695 @@ Then start a new Claude Code session. Type the `/name` of a skill, or ask Claude
 
 ---
 
+## 19 more skills
+
+Working Hebrew-business and operations skills. Files are mostly in Hebrew; replace `<PROJECT_ROOT>`, `your-company`, `example.com` and `mcp__YOUR_CONNECTOR__` with your own.
+
+### Ops Router
+
+<img src="assets/cards/skill-ops-router.svg" alt="Ops Router card">
+
+**What it does:** Picks the right agent or skill for an unclear request.
+
+**Use it when:** When you are not sure who should handle a task
+
+**How it works**
+
+1. You describe the task in plain words.
+2. It matches it to the one agent or skill that owns that area.
+3. It hands the task over, so two agents never work on the same thing.
+
+**Works with:** Your agents folder
+
+**Install:** `copy skills/ops-router to ~/.claude/skills/`
+
+**Run:** `/ops-router`
+
+### Model Router
+
+<img src="assets/cards/skill-model-router.svg" alt="Model Router card">
+
+**What it does:** Chooses the right model for each task to save tokens.
+
+**Use it when:** Before a big or repeated task
+
+**How it works**
+
+1. Looks at the task size and complexity.
+2. Picks the cheapest model that can do it well.
+3. Reserves the strongest model for hard creative work.
+
+**Works with:** Claude Code
+
+**Install:** `copy skills/model-router to ~/.claude/skills/`
+
+**Run:** `/model-router`
+
+### Session Handoff
+
+<img src="assets/cards/skill-session-handoff.svg" alt="Session Handoff card">
+
+**What it does:** Writes a HANDOFF.md so the next session resumes cleanly.
+
+**Use it when:** End of a big task, or when a session gets long
+
+**How it works**
+
+1. Collects current state, decisions and why.
+2. Lists open tasks and blockers as a checklist.
+3. Ends with one line to start the next session.
+
+**Works with:** HANDOFF.md
+
+**Install:** `copy skills/session-handoff to ~/.claude/skills/`
+
+**Run:** `/session-handoff`
+
+### Git Safe
+
+<img src="assets/cards/skill-git-safe.svg" alt="Git Safe card">
+
+**What it does:** Safe commits when several sessions work in parallel.
+
+**Use it when:** Before committing with more than one session open
+
+**How it works**
+
+1. Checks what changed and which session touched it.
+2. Stages only your own files.
+3. Commits without overwriting a parallel session's work.
+
+**Works with:** git
+
+**Install:** `copy skills/git-safe to ~/.claude/skills/`
+
+**Run:** `/git-safe`
+
+### Post-Change Sync
+
+<img src="assets/cards/skill-post-change-sync.svg" alt="Post-Change Sync card">
+
+**What it does:** Syncs docs, maps and dashboard after a system change.
+
+**Use it when:** After adding or changing an agent, skill or tool
+
+**How it works**
+
+1. Finds every place that lists the changed item.
+2. Updates registry, docs and dashboard together.
+3. Reports what was synced.
+
+**Works with:** Your docs folder
+
+**Install:** `copy skills/post-change-sync to ~/.claude/skills/`
+
+**Run:** `/post-change-sync`
+
+### Intake Tool
+
+<img src="assets/cards/skill-intake-tool.svg" alt="Intake Tool card">
+
+**What it does:** Decides whether a tool from a link is installed or merged.
+
+**Use it when:** When you find a tool or repo you want to use
+
+**How it works**
+
+1. Reads the link and what the tool does.
+2. Compares it with what you already have.
+3. Merges the useful parts or installs it, with no duplicates.
+
+**Works with:** Web page, your tools folder
+
+**Install:** `copy skills/intake-tool to ~/.claude/skills/`
+
+**Run:** `/intake-tool`
+
+### Ops Dashboard
+
+<img src="assets/cards/skill-ops-dashboard.svg" alt="Ops Dashboard card">
+
+**What it does:** A local dashboard of agent runs, calls and status.
+
+**Use it when:** To see what your agents actually did
+
+**How it works**
+
+1. Logs each agent or skill run to a local file.
+2. Builds one HTML dashboard from the log.
+3. Shows usage per agent so you can drop unused ones.
+
+**Works with:** Local HTML, Python
+
+**Install:** `copy skills/ops-dashboard to ~/.claude/skills/`
+
+**Run:** `/ops-dashboard`
+
+### Ops Proposals
+
+<img src="assets/cards/skill-ops-proposals.svg" alt="Ops Proposals card">
+
+**What it does:** Collects and ranks system-upgrade proposals.
+
+**Use it when:** When you have many ideas for improving your setup
+
+**How it works**
+
+1. Gathers proposals from sessions and audits.
+2. Ranks them by value and effort.
+3. Keeps one list of what to do next.
+
+**Works with:** Your docs folder
+
+**Install:** `copy skills/ops-proposals to ~/.claude/skills/`
+
+**Run:** `/ops-proposals`
+
+### Site Builder
+
+<img src="assets/cards/skill-site-builder.svg" alt="Site Builder card">
+
+**What it does:** Builds a whole website end to end.
+
+**Use it when:** A new site from scratch
+
+**How it works**
+
+1. Research, spec, design and copy.
+2. SEO and GEO, then a quality gate before launch.
+3. Deploys, then an independent evaluator grades it.
+
+**Works with:** Astro, your agents
+
+**Install:** `copy skills/site-builder to ~/.claude/skills/`
+
+**Run:** `/site-builder`
+
+### AI Image
+
+<img src="assets/cards/skill-ai-image.svg" alt="AI Image card">
+
+**What it does:** Generates images with the Gemini API under a monthly spend cap.
+
+**Use it when:** Hero images, product shots, illustrations
+
+**How it works**
+
+1. Takes your prompt and the brand style.
+2. Generates through the Gemini API and tracks spend.
+3. Stops at the monthly cap.
+
+**Works with:** Gemini API key
+
+**Install:** `copy skills/ai-image to ~/.claude/skills/`
+
+**Run:** `/ai-image`
+
+### Hebrew Copywriting
+
+<img src="assets/cards/skill-hebrew-copywriting.svg" alt="Hebrew Copywriting card">
+
+**What it does:** Plain, human Hebrew copy for any channel.
+
+**Use it when:** Landing pages, emails, posts, ads, review replies
+
+**How it works**
+
+1. Picks the channel template.
+2. Writes short, natural sentences, no AI tone.
+3. Checks rhythm and SEO/GEO structure.
+
+**Works with:** Hebrew references folder
+
+**Install:** `copy skills/hebrew-copywriting to ~/.claude/skills/`
+
+**Run:** `/hebrew-copywriting`
+
+### Backlink Ops
+
+<img src="assets/cards/skill-backlink-ops.svg" alt="Backlink Ops card">
+
+**What it does:** Backlink audit, link gap and unlinked mentions.
+
+**Use it when:** Growing site authority
+
+**How it works**
+
+1. Audits your backlink profile.
+2. Finds gaps against competitors and unlinked mentions.
+3. Lists broken links and new or lost links to follow up.
+
+**Works with:** SEO tools
+
+**Install:** `copy skills/backlink-ops to ~/.claude/skills/`
+
+**Run:** `/backlink-ops`
+
+### YouTube Growth
+
+<img src="assets/cards/skill-youtube-growth.svg" alt="YouTube Growth card">
+
+**What it does:** A playbook for growing a YouTube channel.
+
+**Use it when:** Planning videos, titles and publishing
+
+**How it works**
+
+1. Reviews the channel and topics.
+2. Suggests titles, thumbnails and cadence.
+3. Sets a publishing routine.
+
+**Works with:** YouTube
+
+**Install:** `copy skills/youtube-growth to ~/.claude/skills/`
+
+**Run:** `/youtube-growth`
+
+### WhatsApp Business
+
+<img src="assets/cards/skill-whatsapp-business.svg" alt="WhatsApp Business card">
+
+**What it does:** Messages and templates for WhatsApp Business.
+
+**Use it when:** Customer messages and broadcasts
+
+**How it works**
+
+1. Drafts the message or template.
+2. Checks it against the rules.
+3. Sends only after your approval.
+
+**Works with:** WhatsApp MCP
+
+**Install:** `copy skills/whatsapp-business to ~/.claude/skills/`
+
+**Run:** `/whatsapp-business`
+
+### Gumroad Publisher
+
+<img src="assets/cards/skill-gumroad-publisher.svg" alt="Gumroad Publisher card">
+
+**What it does:** Builds and publishes a digital product on Gumroad.
+
+**Use it when:** Side-income products
+
+**How it works**
+
+1. Idea, then the product itself with tests.
+2. Cover image and ZIP.
+3. Publishes and starts organic promotion.
+
+**Works with:** Gumroad
+
+**Install:** `copy skills/gumroad-publisher to ~/.claude/skills/`
+
+**Run:** `/gumroad-publisher`
+
+### Apify Publisher
+
+<img src="assets/cards/skill-apify-publisher.svg" alt="Apify Publisher card">
+
+**What it does:** Publishes an Actor on Apify.
+
+**Use it when:** Turning a scraper into a product
+
+**How it works**
+
+1. Prepares the Actor and its README.
+2. Runs a test.
+3. Publishes it.
+
+**Works with:** Apify
+
+**Install:** `copy skills/apify-publisher to ~/.claude/skills/`
+
+**Run:** `/apify-publisher`
+
+### Make Monitor
+
+<img src="assets/cards/skill-make-monitor.svg" alt="Make Monitor card">
+
+**What it does:** Finds failures and data issues in Make.com scenarios.
+
+**Use it when:** When an automation stopped or looks wrong
+
+**How it works**
+
+1. Reads scenarios and recent executions.
+2. Flags errors, sync problems and savings.
+3. Verifies earlier fixes actually worked.
+
+**Works with:** Make.com MCP
+
+**Install:** `copy skills/make-monitor to ~/.claude/skills/`
+
+**Run:** `/make-monitor`
+
+### Interior Designer (skill)
+
+<img src="assets/cards/skill-interior-designer.svg" alt="Interior Designer (skill) card">
+
+**What it does:** Rules and a collision checker for 3D floor plans.
+
+**Use it when:** Reviewing a furniture layout
+
+**How it works**
+
+1. Dumps the 3D scene.
+2. Runs the collision and clearance checks.
+3. Scores the layout and lists fixes.
+
+**Works with:** Playwright, 3D model
+
+**Install:** `copy skills/interior-designer to ~/.claude/skills/`
+
+**Run:** `/interior-designer`
+
+### UI Elements
+
+<img src="assets/cards/skill-ui-elements.svg" alt="UI Elements card">
+
+**What it does:** A library of ready UI blocks.
+
+**Use it when:** Adding a toggle, button, form or calculator
+
+**How it works**
+
+1. Pick the block from the library.
+2. Drop it in with your brand colours.
+3. Keep RTL and accessibility intact.
+
+**Works with:** Your website
+
+**Install:** `copy skills/ui-elements to ~/.claude/skills/`
+
+**Run:** `/ui-elements`
+
+## 15 more agents
+
+Sub-agents for marketing, SEO, content, sites and automation. One agent per task: never run two on the same domain.
+
+### Content
+
+<img src="assets/cards/agent-content.svg" alt="Content card">
+
+**What it does:** Final Hebrew copy for any channel.
+
+**Use it when:** "Write / phrase / improve"
+
+**How it works**
+
+1. Reads the brief and brand voice.
+2. Writes a draft in plain Hebrew.
+3. Returns it checked, without publishing.
+
+**Works with:** Hebrew copywriting skill
+
+**Install:** `copy agents/content.md to ~/.claude/agents/`
+
+**Run:** ask Claude, or `@content`
+
+### Design and Video
+
+<img src="assets/cards/agent-design-video.svg" alt="Design and Video card">
+
+**What it does:** Banners, post images, stories, reels and short videos.
+
+**Use it when:** "Design / make a video"
+
+**How it works**
+
+1. Reads the brand identity.
+2. Creates the visual or video.
+3. Returns files ready to publish, with captions.
+
+**Works with:** Local design tools
+
+**Install:** `copy agents/design-video.md to ~/.claude/agents/`
+
+**Run:** ask Claude, or `@design-video`
+
+### Social
+
+<img src="assets/cards/agent-social.svg" alt="Social card">
+
+**What it does:** Publishes and schedules organic posts, never on Shabbat.
+
+**Use it when:** "Publish / schedule"
+
+**How it works**
+
+1. Takes finished text and images.
+2. Schedules on Facebook, Instagram, LinkedIn, YouTube.
+3. Checks the Shabbat window first.
+
+**Works with:** Composio or social MCP
+
+**Install:** `copy agents/social.md to ~/.claude/agents/`
+
+**Run:** ask Claude, or `@social`
+
+### SEO and GEO
+
+<img src="assets/cards/agent-seo-geo.svg" alt="SEO and GEO card">
+
+**What it does:** Rankings, keywords, schema and AI-search visibility.
+
+**Use it when:** "Why are we not ranking?"
+
+**How it works**
+
+1. Reads Search Console and SERP data.
+2. Finds gaps, schema and llms.txt issues.
+3. Returns ranked findings.
+
+**Works with:** Search Console, SEO tools
+
+**Install:** `copy agents/seo-geo.md to ~/.claude/agents/`
+
+**Run:** ask Claude, or `@seo-geo`
+
+### Site Conversion
+
+<img src="assets/cards/agent-site-conversion.svg" alt="Site Conversion card">
+
+**What it does:** Speed, accessibility and conversion fixes.
+
+**Use it when:** "Site is slow / no conversions"
+
+**How it works**
+
+1. Measures LCP, INP, CLS and WCAG 2.2 AA.
+2. Reviews forms and CTAs.
+3. Fixes and re-measures.
+
+**Works with:** Lighthouse, Playwright
+
+**Install:** `copy agents/site-conversion.md to ~/.claude/agents/`
+
+**Run:** ask Claude, or `@site-conversion`
+
+### Site Spec
+
+<img src="assets/cards/agent-site-spec.svg" alt="Site Spec card">
+
+**What it does:** A SPEC document before any build.
+
+**Use it when:** Before building or upgrading a site
+
+**How it works**
+
+1. Collects brand, goals and journeys.
+2. Writes docs/SPEC.md with fixed sections.
+3. Sets measurable acceptance criteria.
+
+**Works with:** docs/SPEC.md
+
+**Install:** `copy agents/site-spec.md to ~/.claude/agents/`
+
+**Run:** ask Claude, or `@site-spec`
+
+### System Upgrade
+
+<img src="assets/cards/agent-system-upgrade.svg" alt="System Upgrade card">
+
+**What it does:** Upgrades an existing tool or page end to end.
+
+**Use it when:** "Upgrade this"
+
+**How it works**
+
+1. Builds from the SPEC.
+2. Covers RTL, mobile, accessibility, performance.
+3. Hands off to the evaluator.
+
+**Works with:** Playwright
+
+**Install:** `copy agents/system-upgrade.md to ~/.claude/agents/`
+
+**Run:** ask Claude, or `@system-upgrade`
+
+### Upgrade Evaluator (strict)
+
+<img src="assets/cards/agent-system-upgrade-evaluator.svg" alt="Upgrade Evaluator (strict) card">
+
+**What it does:** An independent, read-only grader.
+
+**Use it when:** After every upgrade
+
+**How it works**
+
+1. Scores each dimension 1 to 10 against the SPEC.
+2. Backs each score with evidence.
+3. Gives PASS or FAIL.
+
+**Works with:** docs/SPEC.md
+
+**Install:** `copy agents/system-upgrade-evaluator.md to ~/.claude/agents/`
+
+**Run:** ask Claude, or `@system-upgrade-evaluator`
+
+### Analytics
+
+<img src="assets/cards/agent-analytics.svg" alt="Analytics card">
+
+**What it does:** Cross-channel report from Search Console and GA4.
+
+**Use it when:** "How did the month go?"
+
+**How it works**
+
+1. Pulls traffic and conversions.
+2. Compares periods and finds drops.
+3. Returns a short report. Read-only.
+
+**Works with:** Search Console, GA4
+
+**Install:** `copy agents/analytics.md to ~/.claude/agents/`
+
+**Run:** ask Claude, or `@analytics`
+
+### Leads and Mail
+
+<img src="assets/cards/agent-leads-mail.svg" alt="Leads and Mail card">
+
+**What it does:** Missing leads, mailbox follow-up, outbound lead lists.
+
+**Use it when:** "A lead did not arrive"
+
+**How it works**
+
+1. Traces the lead from form to inbox.
+2. Follows up and sorts the mailbox.
+3. Builds outbound lists with a spam-law check.
+
+**Works with:** Business mailbox
+
+**Install:** `copy agents/leads-mail.md to ~/.claude/agents/`
+
+**Run:** ask Claude, or `@leads-mail`
+
+### Reputation and Competitors
+
+<img src="assets/cards/agent-reputation-competitors.svg" alt="Reputation and Competitors card">
+
+**What it does:** Reviews, replies, directories and competitor tracking.
+
+**Use it when:** "New review"
+
+**How it works**
+
+1. Reads new reviews.
+2. Drafts replies and tracks directories.
+3. Compares you to competitors.
+
+**Works with:** Google Business, SEO tools
+
+**Install:** `copy agents/reputation-competitors.md to ~/.claude/agents/`
+
+**Run:** ask Claude, or `@reputation-competitors`
+
+### Automation
+
+<img src="assets/cards/agent-automation.svg" alt="Automation card">
+
+**What it does:** Monitors and specs Make scenarios.
+
+**Use it when:** "Something stopped running"
+
+**How it works**
+
+1. Checks scenario runs for failures.
+2. Specs a new automation with triggers and fields.
+3. Builds the daily call-center report.
+
+**Works with:** Make.com MCP
+
+**Install:** `copy agents/automation.md to ~/.claude/agents/`
+
+**Run:** ask Claude, or `@automation`
+
+### Digital Products
+
+<img src="assets/cards/agent-digital-products.svg" alt="Digital Products card">
+
+**What it does:** Builds and publishes Gumroad products and Apify Actors.
+
+**Use it when:** "Upload a product"
+
+**How it works**
+
+1. Builds the product.
+2. Publishes it.
+3. Hands promotion to your content and social agents.
+
+**Works with:** Gumroad, Apify
+
+**Install:** `copy agents/digital-products.md to ~/.claude/agents/`
+
+**Run:** ask Claude, or `@digital-products`
+
+### Interior Designer
+
+<img src="assets/cards/agent-interior-designer.svg" alt="Interior Designer card">
+
+**What it does:** Furniture layout review on a 3D model.
+
+**Use it when:** "Check my floor plan"
+
+**How it works**
+
+1. Reads the plan and model.
+2. Checks clearances, direction, colour.
+3. Returns scored fixes.
+
+**Works with:** interior-designer skill
+
+**Install:** `copy agents/interior-designer.md to ~/.claude/agents/`
+
+**Run:** ask Claude, or `@interior-designer`
+
+### Assistant
+
+<img src="assets/cards/agent-assistant.svg" alt="Assistant card">
+
+**What it does:** A read-only plain-language status.
+
+**Use it when:** "What is going on?"
+
+**How it works**
+
+1. Collects facts from reports and handoffs.
+2. Explains what happened and what is left.
+3. Lists decisions only you can make.
+
+**Works with:** HANDOFF.md, reports
+
+**Install:** `copy agents/assistant.md to ~/.claude/agents/`
+
+**Run:** ask Claude, or `@assistant`
+
+
 ## Details and install
 
 A collection of custom Claude Code skills and subagents, built while running a
@@ -431,7 +1120,3 @@ every file it appears in, mapping every caller before touching a shared
 function, refusing to grade your own upgrade — is general. Treat the paths
 and file names in these three as a worked example to adapt to your own
 project structure, not a hard dependency.
-
-## Full catalog
-
-See [`catalog/`](catalog/README.md) for 15 more agents and 19 skills (Hebrew marketing, SEO, content, and operations), with what each does and how to install.
