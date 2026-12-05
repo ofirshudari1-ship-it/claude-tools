@@ -431,3 +431,7 @@ every file it appears in, mapping every caller before touching a shared
 function, refusing to grade your own upgrade — is general. Treat the paths
 and file names in these three as a worked example to adapt to your own
 project structure, not a hard dependency.
+
+## Full catalog
+
+See [`catalog/`](catalog/README.md) for 15 more agents and 19 skills (Hebrew marketing, SEO, content, and operations), with what each does and how to install.
