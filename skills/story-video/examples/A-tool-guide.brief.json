@@ -1,0 +1,81 @@
+{
+ "brand": "digi-transform",
+ "slug": "guide-doc-tools-01",
+ "voice": null,
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.8,
+   "top": "קיבלת מסמך",
+   "sticker": "של 80 עמודים",
+   "who": "הלקוח",
+   "msg": "תסכם לי את זה עד הערב?"
+  },
+  {
+   "type": "tool",
+   "dur": 4.6,
+   "top": "כלי חינמי",
+   "sticker": "וורד, אקסל, פאוורפוינט",
+   "name": "MarkItDown",
+   "desc": "ממיר קבצים לטקסט שקלוד קורא",
+   "badges": [
+    "חינם",
+    "MIT"
+   ],
+   "sub": "מבית מיקרוסופט"
+  },
+  {
+   "type": "term",
+   "dur": 6.1,
+   "top": "התקנה ושימוש",
+   "sticker": "בשתי פקודות",
+   "lines": [
+    {
+     "k": "c",
+     "t": "pip install 'markitdown[all]'"
+    },
+    {
+     "k": "c",
+     "t": "markitdown report.docx"
+    },
+    {
+     "k": "c",
+     "t": "  -o report.md"
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "dur": 4.6,
+   "top": "ול-PDF בעברית",
+   "sticker": "תנסו את",
+   "name": "Docling",
+   "desc": "PDF עם טבלאות ועברית",
+   "badges": [
+    "חינם",
+    "MIT"
+   ],
+   "sub": "מבית IBM Research"
+  },
+  {
+   "type": "logo",
+   "dur": 3.8,
+   "name": "דיגי טרנספורם",
+   "tagline": "אוטומציה ו-CRM לעסק שלך"
+  },
+  {
+   "type": "cta",
+   "dur": 5.3,
+   "top": "רוצים שנחבר",
+   "sticker": "את זה לעסק?",
+   "button": "ייעוץ ראשון בחינם",
+   "phone": "03-3301553",
+   "chips": [
+    "אוטומציה",
+    "CRM",
+    "וואטסאפ",
+    "Make"
+   ]
+  }
+ ]
+}

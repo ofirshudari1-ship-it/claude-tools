@@ -1,0 +1,18 @@
+{
+  "id": "<slug-של-העסק>",
+  "name": "<שם המותג בעברית>",
+  "colors": {
+    "bg": "<רקע כהה ראשי>",
+    "bg2": "<גוון בהיר מעט יותר של הרקע, לקרני שמש>",
+    "primary": "<צבע CTA/מבטא ראשי>",
+    "accent": "<צבע מבטא שני, תוויות>",
+    "cream": "<צבע בהיר חם לכרטיסים>",
+    "ink": "<קו מתאר כהה כמעט שחור>"
+  },
+  "fontFile": "<נתיב מלא לגופן עברי משתנה, למשל Heebo[wght].ttf>",
+  "assetsDir": "C:/Users/ofirs/Downloads/CLAUDE BOTS/digi-transform/brand/mascot-system/svg",
+  "svgRecolor": {
+    "#FF6E00": "<primary>", "#FFCE26": "<accent>", "#002145": "<bg>", "#001229": "<ink>"
+  },
+  "_notes": "צבעים נמדדים מהאתר בפועל, לא ממציאים. בלי מסקוט של digi-transform למותגים אחרים: להימנע מסצנות mascot/logo עד שיש לעסק לוגו משלו (logo מקבל תמונה: ראו SKILL.md)."
+}

@@ -1,0 +1,8 @@
+{
+  "id": "digi-transform",
+  "name": "דיגי טרנספורם",
+  "colors": { "bg": "#002145", "bg2": "#0B3A73", "primary": "#FF6E00", "accent": "#FFCE26", "cream": "#FFF4DC", "ink": "#001229" },
+  "fontFile": "C:/Users/ofirs/Downloads/CLAUDE BOTS/digi-transform/brand/fonts/Heebo[wght].ttf",
+  "assetsDir": "C:/Users/ofirs/Downloads/CLAUDE BOTS/digi-transform/brand/mascot-system/svg",
+  "svgRecolor": {}
+}

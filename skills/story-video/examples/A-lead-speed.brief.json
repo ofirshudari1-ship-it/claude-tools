@@ -1,0 +1,14 @@
+{
+  "brand": "digi-transform",
+  "slug": "lead-speed-01",
+  "voice": null,
+  "scenes": [
+    { "type": "hook", "dur": 3.8, "top": "לקוח חדש כותב", "sticker": "ב-23:47", "who": "לקוח חדש · וואטסאפ", "msg": "היי, אפשר הצעת מחיר?" },
+    { "type": "clock", "dur": 3.8, "top": "עד הבוקר", "sticker": "הוא אצל המתחרה!", "from": "23:47", "to": "08:00" },
+    { "type": "flow", "dur": 5.3, "top": "אצלנו הוא מקבל", "sticker": "תשובה תוך שניות",
+      "steps": [ { "icon": "elements/el-envelope.svg", "label": "הליד נכנס" }, { "icon": "elements/el-bolt.svg", "label": "האוטומציה עונה" }, { "icon": "elements/el-calendar.svg", "label": "השיחה נקבעת" } ] },
+    { "type": "checks", "dur": 4.8, "top": "ובמערכת", "sticker": "הכל מסודר", "items": ["הפרטים נשמרים לבד", "תזכורת למעקב", "בלי להזיז אצבע"] },
+    { "type": "logo", "dur": 3.8, "name": "דיגי טרנספורם", "tagline": "אוטומציה ו-CRM לעסק שלך" },
+    { "type": "cta", "dur": 5.3, "top": "הליד הבא", "sticker": "לא יברח", "button": "ייעוץ ראשון בחינם", "phone": "03-3301553", "chips": ["אוטומציה", "CRM", "וואטסאפ", "Make"] }
+  ]
+}
