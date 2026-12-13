@@ -5,22 +5,22 @@ description: Dashboard "הסוכנים שלי" - update, open and query the loca
 
 # ops-dashboard - הדשבורד "הסוכנים שלי"
 
-מקור אמת יחיד: `<PROJECT_ROOT>\dashboard\data\` (registry.json, events.jsonl, tasks.json, scheduled.json). הכל מקומי, בלי סודות.
+מקור אמת יחיד: `C:\Users\ofirs\Downloads\CLAUDE BOTS\dashboard\data\` (registry.json, events.jsonl, tasks.json, scheduled.json). הכל מקומי, בלי סודות.
 
 ## פתיחה
-`<PROJECT_ROOT>\dashboard\dashboard.html` (דפדפן, בלי שרת). בנייה מחדש ידנית: `python -I "<PROJECT_ROOT>\dashboard\build.py"`.
+`C:\Users\ofirs\Downloads\CLAUDE BOTS\dashboard\dashboard.html` (דפדפן, בלי שרת). בנייה מחדש ידנית: `python -I "C:\Users\ofirs\Downloads\CLAUDE BOTS\dashboard\build.py"`.
 
 ## עדכון (אחרי כל פעולה משמעותית)
 ```
-python -I "<PROJECT_ROOT>\dashboard\log_event.py" --agent <שם-סוכן|system> --summary "מה נעשה" [--status ok|fail] [--task-id T-014 --done]
+python -I "C:\Users\ofirs\Downloads\CLAUDE BOTS\dashboard\log_event.py" --agent <שם-סוכן|system> --summary "מה נעשה" [--status ok|fail] [--task-id T-014 --done]
 ```
-- משימה חדשה: `--new-task "כותרת" --owner bot|ofir --priority high|med|low [--instruction "מה הבעלים צריך לעשות"]`
+- משימה חדשה: `--new-task "כותרת" --owner bot|ofir --priority high|med|low [--instruction "מה אופיר צריך לעשות"]`
 - hooks של Stop/SubagentStop בפרויקט CLAUDE BOTS מעדכנים אוטומטית; הסקריפט תמיד יוצא 0.
 - רענון רשימת סוכנים/פלאגינים/MCP: `python -I ...\dashboard\refresh_registry.py` (קורא claude plugin list / claude mcp list).
 
 ## פורמט משימה (tasks.json)
-`id, agent, title, owner ("bot"|"ofir"), status (open|done|blocked), created, updated, priority (high|med|low), instruction (לבעלים), notes`.
-- owner=ofir = מה שרק הבעלים יכול (OAuth, אישורים, restart, מחיקות). חובה `instruction` קצר.
+`id, agent, title, owner ("bot"|"ofir"), status (open|done|blocked), created, updated, priority (high|med|low), instruction (לאופיר), notes`.
+- owner=ofir = מה שרק אופיר יכול (OAuth, אישורים, restart, מחיקות). חובה `instruction` קצר.
 - משימה חייבת להתבסס על מקור (HANDOFF/תיעוד-מערכת). לא ידוע = כתוב "לא ידוע".
 
 ## כללים

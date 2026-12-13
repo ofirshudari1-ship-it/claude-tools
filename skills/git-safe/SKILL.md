@@ -1,6 +1,6 @@
 ---
 name: git-safe
-description: כללי Git בטוחים לכל הריפוים של הבעלים - איזה ריפו מותר לדחוף, בדיקת ענף לפני כל commit (סשנים מקבילים), גיבוי לפני שינוי חי, סנכרון מראות. Trigger on - תעשה commit, תדחוף, push, תעלה לגיטהאב, ענף חדש, revert, לפני כל git add או git commit בכל פרויקט.
+description: כללי Git בטוחים לכל הריפוים של אופיר - איזה ריפו מותר לדחוף, בדיקת ענף לפני כל commit (סשנים מקבילים), גיבוי לפני שינוי חי, סנכרון מראות. Trigger on - תעשה commit, תדחוף, push, תעלה לגיטהאב, ענף חדש, revert, לפני כל git add או git commit בכל פרויקט.
 ---
 
 # git-safe
@@ -15,7 +15,7 @@ description: כללי Git בטוחים לכל הריפוים של הבעלים -
 | שורש `CLAUDE BOTS` | לא ריפו. לא להריץ `git init` | אסור (תוכן עסקי פרטי) |
 | `מוצרים/claude-tools/` | ציבורי ב-GitHub | מותר, אחרי סעיף 3 |
 | `digi-plugins` (פלאגין `searchlight`) | ציבורי ב-GitHub | מותר, אחרי סעיף 3 |
-| `Tolvi/`, `your-company/new-site/` | ריפו מקומי בלי remote | commit בלבד. remote חדש = ערוץ חדש = אישור הבעלים |
+| `Tolvi/`, `digi-transform/new-site/` | ריפו מקומי בלי remote | commit בלבד. remote חדש = ערוץ חדש = אישור אופיר |
 | צד שלישי (`leadzilla`, `gamedev-ultimate`, `day-trader-ultimate`) | לא שלנו | לא לפרסם |
 
 ריפו שלא בטבלה: `git remote -v` לפני כל פעולה, ולהוסיף שורה לטבלה.
@@ -46,6 +46,6 @@ commit לגיבוי לפני השינוי, פריסה, אימות מול האת�
 - `ops-router` → להעתיק ל-`plugins/ofir-suite/skills/ops-router`.
 - בדיקה: `python -I תיעוד-מערכת/check_consistency.py` חייב לצאת נקי.
 
-## 6. רק באישור הבעלים
+## 6. רק באישור אופיר
 
 `push --force`, `reset --hard`, מחיקת ענף או תג, `git clean`, ריפו/remote חדש, הפיכת ריפו לציבורי.

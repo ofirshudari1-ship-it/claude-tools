@@ -8,7 +8,7 @@ const ROOT = path.resolve(import.meta.dirname, '../../..');
 const MODELS = { lite: 'gemini-3.1-flash-lite-image', flash: 'gemini-3.1-flash-image', pro: 'gemini-3-pro-image' };
 // USD per image at 1K/2K/4K (Google pricing page, Nov 2026). Lite unpublished: priced as flash (conservative).
 const PRICE = { flash: { '1K': .0336, '2K': .0504, '4K': .113 }, lite: { '1K': .0336, '2K': .0504, '4K': .113 }, pro: { '1K': .134, '2K': .134, '4K': .24 } };
-const CAP_USD = Number(process.env.AI_IMAGE_MONTH_CAP_USD || 5); // shortcut: hard monthly cap, raise only on the owner's say-so
+const CAP_USD = Number(process.env.AI_IMAGE_MONTH_CAP_USD || 5); // shortcut: hard monthly cap, raise only on Ofir's say-so
 const LEDGER = path.join(import.meta.dirname, 'ledger.json');
 
 const argv = process.argv.slice(2);
@@ -31,7 +31,7 @@ const cost = (PRICE[tier] || PRICE.flash)[size] ?? .134;
 function key() {
   if (process.env.GEMINI_API_KEY) return process.env.GEMINI_API_KEY;
   try {
-    const m = fs.readFileSync(path.join(ROOT, 'your-company/config/secrets.env'), 'utf8').match(/^GEMINI_API_KEY=(.+)$/m);
+    const m = fs.readFileSync(path.join(ROOT, 'digi-transform/config/secrets.env'), 'utf8').match(/^GEMINI_API_KEY=(.+)$/m);
     return m?.[1].trim();
   } catch {}
 }
@@ -43,7 +43,7 @@ console.log(`model=${model} size=${size} est=$${cost} month_spent=$${spent.toFix
 if (opt.dry) process.exit(0);
 if (spent + cost > CAP_USD) { console.error('BLOCKED: monthly cap reached. Fallback: Canva generate-image or local-designer.'); process.exit(3); }
 const k = key();
-if (!k) { console.error('BLOCKED: no GEMINI_API_KEY (env or your-company/config/secrets.env). Fallback: Canva generate-image or local-designer.'); process.exit(4); }
+if (!k) { console.error('BLOCKED: no GEMINI_API_KEY (env or digi-transform/config/secrets.env). Fallback: Canva generate-image or local-designer.'); process.exit(4); }
 
 const parts = [{ text: prompt }];
 for (const r of opt.ref) {

@@ -17,7 +17,7 @@ description: "נתב בקשות לתפקיד הנכון מבין 10 תפקידי
 | ביקורות, GBP, דירקטוריות, מתחרים | `reputation-competitors` |
 | דוח חוצה-ערוצים, מגמות, יעדים | `analytics` |
 | שדרוג מערכת, עמוד או כלי | `system-upgrade`, ואז `system-upgrade-evaluator` |
-| Make, הלקוח, אוטומציות | `automation` |
+| Make, פספורטוגו, אוטומציות | `automation` |
 | Tolvi | סוכני `Tolvi/.claude/agents` |
 
 עדיין לא ברור: בחר את הסוכן הקרוב ביותר, כתוב הנחה בשורה אחת והמשך (בלי לשאול). חוזה הפעלה אחיד: `.claude/agent-refs/operating-contract.md`. פרסום וכסף: `CLAUDE.md` סעיף 9.
@@ -25,15 +25,15 @@ description: "נתב בקשות לתפקיד הנכון מבין 10 תפקידי
 | הבקשה | מי | כלי |
 |---|---|---|
 | משחק, מנוע, שלב, שיידר, פרסום ל-Steam/itch | הסשן הראשי (בלי סוכן) | סקיל `gamedev-ultimate` (נתב; פותחים מדריך אחד) |
-| ניתוח מניה, סטופ/טרגט, גודל פוזיציה, התראה, דוחות | הסשן הראשי | סקיל `day-trader-ultimate` (ניתוח וכרטיס פקודה בלבד; הבעלים שולח בעצמו) |
+| ניתוח מניה, סטופ/טרגט, גודל פוזיציה, התראה, דוחות | הסשן הראשי | סקיל `day-trader-ultimate` (ניתוח וכרטיס פקודה בלבד; אופיר שולח בעצמו) |
 | רשימת לידים יוצאת לפי נישה ומקום | `leads-mail` | `leadzilla` (דורש `TYPESAFE_API_KEY`; לא שולח מיילים; חוק הספאם חל) |
 | תוכנית עסקית, הצעה, תמחור, כלכלת יחידה, השקה, ניתוח מתחרים | הסשן הראשי | סקיל `founder-ultimate` (נתב; פותחים מדריך אחד) |
 | לפני קוד עם לוגיקה חדשה / תיקון באג, ולפני כל טענת "בוצע" | כל סוכן והסשן הראשי | סקיל `engineering-discipline` (טסט כושל קודם + הוכחה חיה לפני דיווח) |
 | גרף ידע לקוד/מסמכים | `system-upgrade` | `/graphify` |
-| מוצר דיגיטלי ל-Gumroad, Actor ל-Apify | `digital-products` | `gumroad-publisher`, `apify-publisher` (פרסום/תמחור באישור הבעלים) |
+| מוצר דיגיטלי ל-Gumroad, Actor ל-Apify | `digital-products` | `gumroad-publisher`, `apify-publisher` (פרסום/תמחור באישור אופיר) |
 | עיצוב פנים, פריסת ריהוט, ביקורת תוכנית דירה | `interior-designer` | סקיל `interior-designer` |
 | "מה קורה", "איפה אנחנו", סיכום מצב | `assistant` (קריאה בלבד) | `daily-project-brief` לתקציר כלי פיתוח |
-| זכאות אזרחות, מסמכים, תסריט מכירה, הדרכה בהלקוח | הסשן הראשי / `automation` | סקיל `passportogo-knowledge` (קריאה בלבד; סתירה בין מקורות → הבעלים ואלי כהן) |
+| זכאות אזרחות, מסמכים, תסריט מכירה, הדרכה בפספורטוגו | הסשן הראשי / `automation` | סקיל `passportogo-knowledge` (קריאה בלבד; סתירה בין מקורות → אופיר ואלי כהן) |
 | ביקורת אבטחה לקוד/API, פלאגין `security-audit` | `system-upgrade` | סקיל `security-audit` (מלא רק על בקשת audit מפורשת) |
 | פרויקט רב-שלבי עם `.planning/` | הסשן הראשי | סקיל `gsd-ultimate` (לא למשימות קטנות) |
 | "grill me", בדיקת לחץ לתוכנית | הסשן הראשי | סקיל `grill-me` (רק לבקשה מפורשת) |
@@ -63,7 +63,7 @@ description: "נתב בקשות לתפקיד הנכון מבין 10 תפקידי
 | סצנת תלת-ממד חיה באתר (three.js/WebGL): לוגו 3D, חלקיקים, חומרים, מודל מוצר, סצנה מונעת-גלילה | סקיל `premium-3d` (פרויקט, v1.16.0, MIT, Wazox/premium-3d; מנוע `lib/` + `check.mjs` headless) | design-video, site-conversion, system-upgrade | סצנה נבנית מהמותג, לא מדמו; וידאו/מדיה = `motionsites-web-builder`, וידאו נגלל = `scroll-craft`; בלי `record.mjs` (חלון נראה); התאמות מקומיות בראש ה-SKILL.md |
 | תנועה, פרטים, ספריית אנימציה | `tools-external/design-library/emil-skill`, `taste-skill` (עיון בלבד) | design-video, site-conversion | קוראים SKILL.md אחד לפי האינדקס |
 | פריסה ל-Vercel (Tolvi, TerraWave) | MCP Vercel (רמה 2) | system-upgrade, site-conversion | קריאה חופשית; כתיבה/פריסה/דומיין באישור (22 כללי ask) |
-| סטטוס סשן חי (הקשר, כלים, סוכנים) | פלאגין `claude-hud` | הבעלים | `/hud` פעם אחת אחרי restart |
+| סטטוס סשן חי (הקשר, כלים, סוכנים) | פלאגין `claude-hud` | אופיר | `/hud` פעם אחת אחרי restart |
 
 ### הכרעה בחפיפות (17.11.2026): מי מנצח
 | חפיפה | כלל |
@@ -96,7 +96,7 @@ description: "נתב בקשות לתפקיד הנכון מבין 10 תפקידי
 | סרטון/אנימציה/כתוביות/לוגו/סגנון (כל סקילי hyperframes, faceless-explainer, slideshow, music-to-video, pr-to-video, general-video, motion-graphics, logo-design) | `design-video` (טבלה בסוף הסוכן) |
 | "אין המרות", "למה לא פונים" | `site-conversion` + `.claude/agent-refs/cro-playbook.md` |
 | בדיקת Playwright לא יציבה | `.claude/agent-refs/playwright-stability.md` |
-| אתר Astro (your-company, TechKav) | סקיל `astro` + `system-upgrade`/`site-builder` |
+| אתר Astro (digi-transform, TechKav) | סקיל `astro` + `system-upgrade`/`site-builder` |
 | קופי: טון AI / אבחון / CTA | `content` + `hebrew-ai-tells.md` + `.claude/agent-refs/copy-process.md` |
 | "מצא סקיל", "יש כלי ל..." | `find-skills` ואז `intake-tool` (מיזוג לפני התקנה) |
 | "נגמרו הקרדיטים", כלי חינמי לתמונה/וידאו/קול | `design-video` + `.claude/agent-refs/free-media-chain.md` + `scripts/free-chain/next_tool.py` |

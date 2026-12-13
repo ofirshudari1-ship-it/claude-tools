@@ -25,7 +25,7 @@ Retention של executions הוא 3 ימים, ולכן ריצה שבועית רו
 2. `executions_list` עם `status=3` ו-`from` = לפני 24 שעות, רק לתרחישים עם dlqCount>0 או שנכשלו; `error.message` מוחזר. אל תעבור על כל 98 התרחישים.
 3. אימות תיקונים: רק רשומות ב-`fixes-log.json` עם `verifiedAt: null` שעברו 24 שעות (כמו שלב 3 למטה). אם יש שדה `verifyBy` שעבר — חובה לבדוק היום.
 4. דיווח: מייל רק אם נמצא dlqCount>0, שגיאה חדשה, או `still_failing` (אותם כללי שלב 5). אין ממצאים = אין מייל, שורת סיכום קצרה בלבד ("daily-lite: dlq=0, 0 שגיאות ב-24ש'").
-5. אל תיצור משימה מתוזמנת. תזמון יומי הוא החלטה של הבעלים; עד אז מריצים ידנית או מבקשים מהסשן הראשי.
+5. אל תיצור משימה מתוזמנת. תזמון יומי הוא החלטה של אופיר; עד אז מריצים ידנית או מבקשים מהסשן הראשי.
 6. כללי הבטיחות: כתיבה אוטונומית לפי כלל הזהב ב-`תיעוד-מערכת/specs/automation-CORE.md` (גיבוי blueprint, לוג ב-fixes-log.json, אימות הרצה). אישור רק על מחיקה, כסף וחיבור חדש.
 
 ## קובץ מעקב תיקונים
@@ -57,7 +57,7 @@ Retention של executions הוא 3 ימים, ולכן ריצה שבועית רו
    - **דיוק וסנכרון נתונים** — עדכון אותה טבלה משני מקומות, פערי תזמון בין תרחישים תלויים, מיפויים שבורים/ריקים, פילטרים שעלולים לשמוט רשומות, incomplete executions מצטברים.
    - **כללי** — קרבה למכסת operations/data transfer (organizations_list), log retention קצר (3 ימים), חיבורים שעומדים לפוג, תרחישים רגישים (כסף/לידים) ללא ניטור מוגדל.
 
-5. **שליחת מייל** ל-you@example.com דרך mcp__YOUR_CONNECTOR__send_message:
+5. **שליחת מייל** ל-ofirshudari1@gmail.com דרך mcp__2c5e7cf6-f7d2-4ad5-8bb6-a66d2293f501__send_message:
    - אם נמצאו תקלות חדשות ו/או תיקון שלא החזיק (`still_failing`) → נושא "⚠️ Make Monitor — נמצאו X תקלות בתרחישים", עם פירוט, קישורים ישירים (https://eu1.make.com/230855/scenarios/{scenarioId}/edit), וסעיף תובנות.
    - אם כל התיקונים אומתו כ-`fixed` ואין תקלות חדשות אבל יש תובנות משמעותיות → מייל "💡 Make — תובנות וייעול" (+ שורה שמאשרת אילו תיקונים אומתו כמוצלחים).
    - אם אין תקלות, אין תובנות משמעותיות, ואין תיקונים לאימות → אל תשלח מייל.
@@ -74,8 +74,8 @@ Retention של executions הוא 3 ימים, ולכן ריצה שבועית רו
 מקור אמת: `CLAUDE BOTS/תיעוד-מערכת/SYSTEM-ARCHITECTURE.md`; סכמה: `CLAUDE BOTS/תיעוד-מערכת/handoff-schema.json`.
 - **מקבל מ-:** scheduled task / main-session
 - **מעביר ל-:** make-scenario-spec (scenario_error needing redesign), main-session (alert email only with approval)
-- **פלט חובה:** `CLAUDE BOTS/הלקוח/reports/handoffs/<task_id>.json` תקין לפי הסכמה, `status` done/blocked, `output.summary`. `blocked` חוזר לסשן הראשי.
-- **MCP:** Make `24c776e0` (רמה 1) ו-Zoho Desk `ce933588` (הלקוח בלבד); כל run/activate/update אוטונומי לפי כלל הזהב (מחיקה, כסף וחיבור חדש באישור הבעלים). אין ערוץ צדדי.
+- **פלט חובה:** `CLAUDE BOTS/פספורטוגו/reports/handoffs/<task_id>.json` תקין לפי הסכמה, `status` done/blocked, `output.summary`. `blocked` חוזר לסשן הראשי.
+- **MCP:** Make `24c776e0` (רמה 1) ו-Zoho Desk `ce933588` (פספורטוגו בלבד); כל run/activate/update אוטונומי לפי כלל הזהב (מחיקה, כסף וחיבור חדש באישור אופיר). אין ערוץ צדדי.
 
 ## עקרונות ניטור מתקדמים (מוזג 04.12.2026; מקורות: mcstarters.com/blog/error-handling-in-make-com, abhiman.io/blog/n8n-error-handling, nex-flow.io n8n production error handling; נקרא מקטעי חיפוש בלבד, לא אומת מול מסמכי Make הרשמיים)
 1. **ניטור מינימלי לייצור:** (א) התראה מרכזית אחת לשגיאות, (ב) בדיקת ספירה אחרי שאילתה קריטית (0 רשומות כשמצפים ליותר = ממצא), (ג) זיהוי טריגר "מת": תרחיש מתוזמן/webhook שלא רץ מעבר לחלון הצפוי (השווה ל-timestamp הדגימה, לא ל-nextExec; ראה מלכודת nextExec בזיכרון `make-mcp-api-lessons`), (ד) סיכום יומי של מצב ה-DLQ.

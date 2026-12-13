@@ -1,10 +1,10 @@
-import { chromium } from 'file:///<PROJECT_ROOT>/scripts/playwright-sanity/node_modules/playwright/index.mjs';
+import { chromium } from 'file:///C:/Users/ofirs/Downloads/CLAUDE%20BOTS/scripts/playwright-sanity/node_modules/playwright/index.mjs';
 import fs from 'fs';
 const [,, page, out, pre] = process.argv;
 const b = await chromium.launch({ headless: true, channel: 'chrome' });
 const p = await b.newPage({ viewport: { width: 1000, height: 700 } });
 p.on('pageerror', e => console.log('ERR', e.message));
-await p.goto('file:///<PROJECT_ROOT>/' + page);
+await p.goto('file:///C:/Users/ofirs/Downloads/CLAUDE%20BOTS/' + page);
 await p.waitForTimeout(2500);
 if (pre) { await p.evaluate(pre); await p.waitForTimeout(500); }
 const data = await p.evaluate(() => {

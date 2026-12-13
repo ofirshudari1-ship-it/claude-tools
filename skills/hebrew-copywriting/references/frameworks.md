@@ -30,4 +30,4 @@
 - CTA אחד לטקסט.
 
 ## ביקורת טיוטה
-אז מה, תוכיח, ספציפי, אפס סיכון: `your-company/brand/copy/hebrew-ai-tells.md` סעיף "בדיקת שכנוע".
+אז מה, תוכיח, ספציפי, אפס סיכון: `digi-transform/brand/copy/hebrew-ai-tells.md` סעיף "בדיקת שכנוע".

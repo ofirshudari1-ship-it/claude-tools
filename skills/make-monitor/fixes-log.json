@@ -1,0 +1,56 @@
+[
+  {
+    "date": "2026-08-28",
+    "scenarioId": 898495,
+    "scenarioName": "החזרת לינק להסכם בגיר",
+    "issue": "ModuleTimeoutError מול OneDrive Business (TriggerNewFile), 26/08 21:07",
+    "fixApplied": "נוסף onerror Retry (3 ניסיונות, מרווח 5 שניות) למודול id=1",
+    "verifiedAt": "2026-09-27",
+    "verifiedResult": "fixed - אימות חוזר 06/09: errors=0, dlqCount=0, allDlqCount=0. התרחיש רץ ברציפות (nextExec 06/09 21:35). אין שום הישנות של ModuleTimeoutError מאז התיקון. | אימות שבועי 13/09: errors=0, dlqCount=0, allDlqCount=0, התרחיש רץ ברציפות (nextExec 13/09 21:35). אין הישנות. | אימות שבועי 20/09: errors=0, dlqCount=0, allDlqCount=0, executions=4391, nextExec 20/09 21:35. אין הישנות של ModuleTimeoutError. | אימות שבועי 27/09: errors=0, dlqCount=0, allDlqCount=0, nextExec 27/09 21:35. אין הישנות של ModuleTimeoutError (השגיאה האחרונה ב-executions_list היא עדיין 26/08)."
+  },
+  {
+    "date": "2026-08-28",
+    "scenarioId": 898474,
+    "scenarioName": "שליחת קובץ תעודת לידה / אישור רשמי דרך אוטלוק וסמוב",
+    "issue": "[409] A contact with the same identifier already exists מול Smoove UpdateOrCreateContact (id=35), 23/08",
+    "fixApplied": "נוסף onerror Resume (ריק) למודול id=35",
+    "verifiedAt": "2026-09-27",
+    "verifiedResult": "fixed - אימות חוזר 06/09: 19 ריצות רצופות מאז התיקון (27/08 21:15) ועד 06/09 07:56, כולן status=1 (SUCCESS). שתי שגיאות ה-Smoove האחרונות ([409] ו-[400] ErrFailed) שתיהן מ-23/08 08:04, כלומר לפני התיקון. הערך errors=2 ב-scenarios_list הוא מונה מצטבר היסטורי ולא שגיאות חדשות. | אימות שבועי 13/09: כל הריצות מאז התיקון (27/08 21:15) ועד 10/09 11:24 הן status=1. שתי שגיאות ה-Smoove ([409] ו-[400] ErrFailed, מודול UpdateOrCreateContact) שתיהן מ-23/08 08:04 — לפני התיקון. errors=2 נשאר מונה מצטבר היסטורי. נותרה ריצה אחת תקועה ב-DLQ (dlqCount=1) מלפני התיקון — כדאי לנקות ידנית. | אימות שבועי 17/09: כל הריצות מ-27/08 21:15 ועד 17/09 12:25 (כ-40 ריצות שנבדקו) הן status=1. dlqCount=1/allDlqCount=1 נשארו ללא שינוי מ-13/09 — הרשומה התקועה עדיין לא נוקתה. לא בוצע ניקוי (ממתין לאישור מפורש של המשתמש). | אימות שבועי 20/09: dlqCount=1/allDlqCount=1/errors=2 ללא שינוי (אותה רשומה תקועה מ-23/08, עדיין לפני התיקון). אין הישנות של השגיאה מאז 27/08. | 23/09: הרשומה התקועה ב-DLQ נוקתה ידנית ע\"י אופיר. לבדוק באימות השבועי הבא (מצופה ~27/09) ש-dlqCount חזר ל-0. | אימות שבועי 27/09: dlqCount=0 ו-allDlqCount=0 — הניקוי הידני של 23/09 אומת. כל הריצות מאז התיקון ועד 24/09 07:47 הן status=1. errors=3 במונה אך אין אף ריצה עם status=3 ב-executions_list — מונה היסטורי."
+  },
+  {
+    "date": "2026-09-23",
+    "scenarioId": 3833895,
+    "scenarioName": "עמלת מוקדן",
+    "issue": "[400] Insufficient Data במודול updateObject מול Powerlink — חוזרת 5 פעמים בשבוע שהסתיים 13/09 (13/09, 10/09, 09/09 x2, 07/09)",
+    "fixApplied": "טופל ידנית ע\"י אופיר (23/09) — פרטי התיקון המדויק לא תועדו כאן, לבדוק בבלופרינט אם צריך",
+    "verifiedAt": "2026-10-04",
+    "verifiedResult": "fixed - אימות 27/09: אופיר ערך את התרחיש 23/09 (17:44, 19:37, 20:54). ב-23/09 19:36 ריצה ידנית נכשלה בשגיאת OpenAI ([400] response_format json_object דורש את המילה json בהודעות) — ריצת בדיקה בזמן התיקון, ומיד אחריה ריצה ידנית הצליחה. מאז התיקון הסופי (20:54) רצה ריצה אוטומטית אחת בלבד (24/09 06:58) והיא status=1. אין הישנות של [400] Insufficient Data. הסתייגות: מדגם קטן (ריצה אחת) — לבדוק שוב באימות הבא. | אימות 04/10: 10 ריצות אוטומטיות 27/09-01/10, כולן status=1 - fixed (מדגם מספק)."
+  },
+  {
+    "date": "2026-09-23",
+    "scenarioId": 2413859,
+    "scenarioName": "צ'אט בוט טיר 1 (חלק 2)",
+    "issue": "קצב כשלון גבוה, כולל 3 כשלונות ביום אחד (16/09)",
+    "fixApplied": "טופל ידנית ע\"י אופיר (23/09) — פרטי התיקון המדויק לא תועדו כאן, לבדוק בבלופרינט אם צריך",
+    "verifiedAt": "2026-10-04",
+    "verifiedResult": "still_failing - אימות 27/09: מאז העריכה של אופיר (23/09 17:45) היו 4 ריצות אוטומטיות: 25/09 05:20 status=1, אבל 26/09 12:23, 27/09 07:57 ו-27/09 09:33 כולן status=2 (WARNING/incomplete). dlqCount=18. הדפוס נמשך: ריצות של ~68-98 שניות עם transfer ~5KB נכשלות, ריצות של ~8 שניות עם transfer ~26KB מצליחות — כנראה מודול המתנה/timeout או ענף מסוים בתרחיש. ה-API לא מחזיר את סיבת ה-WARNING — צריך לפתוח ב-UI את ה-incomplete executions. | אימות 04/10: still_failing - 13 מתוך 17 ריצות status=2 בין 27/09 ל-04/10 (אחרונה 04/10 16:29), dlqCount=23 (עלה מ-18)."
+  },
+  {
+    "date": "2026-09-28",
+    "scenarioId": 6289363,
+    "scenarioName": "בוט שירות לקוחות",
+    "issue": "toNumber(formatDate(now; \"H\"; \"Asia/Jerusalem\")) בשימוש כפונקציית פילטר בשעות עבודה — 6 מופעים בשלושה מודולים (id=40 'reply_only – שעות עבודה 9-17', id=42 'שעות עבודה 9-17', id=102 'מחוץ לשעות עבודה'). toNumber אינה פונקציה תקנית ב-Make (הפונקציה הנכונה היא parseNumber), מה שגרם ל-isinvalid=true בתרחיש.",
+    "fixApplied": "הוגש בפועל ידנית ע\"י אופיר ב-28/09 דרך Make UI (לא ע\"י הסוכן, ולא דרך scenarios_update) — החליף toNumber( ב-parseNumber( בשישה המקומות (id=40, 42, 102). תוך כדי העריכה התגלו ותוקנו גם שני תנאים נוספים שהיו חסרי-אופרטור (הערך כבר היה שמור אך בלי אופרטור נבחר) — נוסף אופרטור \"Greater than or equal to\" עם ערכים 9 ו-17 בהתאמה. השינוי נשמר ב-UI (\"The scenario was saved\").",
+    "verifiedAt": "2026-11-01",
+    "verifiedResult": "fixed (01/11) - התרחיש פעיל כעת (isActive=true, isinvalid=false) ו-6 ריצות ב-01/11 (07:01-07:55) כולן status=1. | בדיקה חיה 28/09 דרך scenarios_get(6289363): toNumber( - 0 מופעים (תוקן במלואו). parseNumber(formatDate(now - 6 מופעים (כצפוי). isinvalid=true עדיין (ללא שינוי לרעה — כבר היה true לפני התיקון מסיבה קודמת/נותרת, לא אומת מקור השגיאה הנוכחי). isActive=false (נשאר כבוי בכוונה, כמצופה). lastEdit=2026-09-28T12:27:34.532Z מאשר שהעריכה הידנית נכנסה. verifiedAt נשאר null כי אימות תפעולי אמיתי (הרצה בפועל) דורש הפעלת התרחיש, שכרגע כבוי. | 04/10: עדיין כבוי ו-isinvalid=true, לא ניתן לאימות תפעולי."
+  },
+  {
+    "date": "2026-10-11",
+    "scenarioId": 2413859,
+    "scenarioName": "צ'אט בוט - עדכון פרטי זכאות טיר 1 (חלק 2)",
+    "issue": "DLQ [400] Insufficient Data / Invalid field name 'null' - עדכון Fireberry ללא מזהה (לקוח לא נמצא לפי טלפון)",
+    "fixApplied": "נוספו פילטרים 'Exists' על המודולים 62,101,104 (56.Data[1].accountid) ו-94 (61.Data[1].pcfsystemfield127). לא טופלו 121/122 ושמות שדות דינמיים q1/q2",
+    "verifiedAt": "2026-11-01",
+    "verifiedResult": "fixed (01/11, מדגם קטן) - 4 ריצות אוטומטיות בחלון הלוג (29/10-01/11) כולן status=1, אפס status=2/3. dlqCount=8 נשאר (רשומות ישנות, לא נוקו). הסתייגות: retention 3 ימים; 121/122 ושדות q1/q2 לא טופלו. | אימות חוזר 15/11: 7 ריצות 09/11-14/11 כולן status=1, dlqCount=0 - fixed."
+  }
+]

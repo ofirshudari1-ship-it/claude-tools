@@ -1,6 +1,6 @@
 ---
 name: backlink-ops
-description: "צנרת backlinks מקצה לקצה לאתר של הבעלים: ביקורת פרופיל, link gap מול מתחרים, איתור אזכורים ללא קישור, קישורים שבורים, הזדמנויות digital PR, וניטור קישורים חדשים/אבודים. Trigger on - backlinks, קישורים נכנסים, בניית קישורים, link gap, אזכור בלי קישור, דירקטוריות, disavow, DR/סמכות דומיין. מתי לא: SEO כללי ומילות מפתח (seo-geo), ניסוח פנייה (content)."
+description: "צנרת backlinks מקצה לקצה לאתר של אופיר: ביקורת פרופיל, link gap מול מתחרים, איתור אזכורים ללא קישור, קישורים שבורים, הזדמנויות digital PR, וניטור קישורים חדשים/אבודים. Trigger on - backlinks, קישורים נכנסים, בניית קישורים, link gap, אזכור בלי קישור, דירקטוריות, disavow, DR/סמכות דומיין. מתי לא: SEO כללי ומילות מפתח (seo-geo), ניסוח פנייה (content)."
 ---
 
 # backlink-ops (נבנה 19.11.2026 ממחקר רשת)
@@ -10,7 +10,7 @@ description: "צנרת backlinks מקצה לקצה לאתר של הבעלים: �
 ## צנרת (כל שלב = קובץ בתיקיית `reports/backlinks/<תאריך>/`)
 1. **פרופיל:** `mcp__afdda974…__site-explorer-backlinks-stats`, `…-referring-domains`, `…-anchors`; גיבוי: `seo-audit-console pull_backlinks` ו-Neil Patel `backlinks_overview`. פלט: DR, דומיינים מפנים, יחס anchors (מותג/URL/מדויק; מדויק מעל 10% = סיכון), קישורים נכנסים ל-404/הפניות (`seo-audit-console triage_404s`, `fix_finding` ל-301).
 2. **Gap:** `seo-audit-console link_intersect` + Ahrefs `site-explorer-referring-domains` למתחרה. רשימת דומיינים שמקשרים ל-2 מתחרים ואלינו לא = יעדים. דירוג: רלוונטיות > DR > קלות.
-3. **אזכורים ללא קישור:** Tavily `"your-company" OR "דיגיטל טרנספורם" -site:example.com`; Ahrefs Brand Radar (`brand-radar-cited-domains`). פנייה קצרה לבקשת קישור.
+3. **אזכורים ללא קישור:** Tavily `"digi-transform" OR "דיגיטל טרנספורם" -site:digi-transform.com`; Ahrefs Brand Radar (`brand-radar-cited-domains`). פנייה קצרה לבקשת קישור.
 4. **קישורים שבורים:** `site-explorer-broken-backlinks` (אלינו: 301) ודפי משאבים של מתחרים עם 404 (הצעת תחליף).
 5. **דיגיטל PR / מחקר מקורי:** מקור נתון ייחודי אחד לרבעון (למשל סקר/נתוני אוטומציה מ-Make בלי פרטי לקוח), כתבה + גרף. פלטפורמות: Qwoted, Featured, Connectively (HARO), Help a Reporter; בישראל: כתבי טק ב-Geektime, כלכליסט טק, Ice, פודקאסטים (הופעה = קישור בהערות).
 6. **דירקטוריות ומקומי:** `agent-refs/directory-listing.md` (GBP, דפי זהב, Zap, מפה, Facebook/LinkedIn). NAP אחיד.
@@ -18,10 +18,10 @@ description: "צנרת backlinks מקצה לקצה לאתר של הבעלים: �
 8. **ניטור שבועי:** חדשים/אבודים (`site-explorer-metrics-history`, `backlink_history`), טבלת דלתא ל-`reports/backlinks/`. קישור אבוד ממקור טוב = פנייה לשחזור.
 
 ## רעילים ו-disavow
-סימנים: anchors קזינו/פארמה, דומיינים .xyz בהמוניהם, קפיצה פתאומית. ברירת מחדל: להתעלם (Google מנטרל לבד). disavow רק בקנס ידני או מתקפה מוכחת, ורק קובץ עם סיבה לכל דומיין. אישור הבעלים: כן (פעולה בלתי הפיכה למחצה).
+סימנים: anchors קזינו/פארמה, דומיינים .xyz בהמוניהם, קפיצה פתאומית. ברירת מחדל: להתעלם (Google מנטרל לבד). disavow רק בקנס ידני או מתקפה מוכחת, ורק קובץ עם סיבה לכל דומיין. אישור אופיר: כן (פעולה בלתי הפיכה למחצה).
 
 ## גבולות
-אין תשלום על קישורים (כסף = אישור הבעלים). אין יותר מ-20 פניות בשבוע. אין טענות שקריות בפנייה. נתון חסר = `blocked`, לא מומצא.
+אין תשלום על קישורים (כסף = אישור אופיר). אין יותר מ-20 פניות בשבוע. אין טענות שקריות בפנייה. נתון חסר = `blocked`, לא מומצא.
 
 ## פלט
 טבלה: יעד | סוג הזדמנות | DR | רלוונטיות | פעולה | סטטוס. סיכום עד 150 מילה + handoff ל-`content` (טקסט פנייה/מאמר) או `reputation-competitors` (ביצוע דירקטוריות).

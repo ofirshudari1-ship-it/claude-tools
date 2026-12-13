@@ -2,7 +2,7 @@
 name: interior-designer
 description: "עיצוב פנים לדירה או תוכנית: ביקורת פריסת ריהוט, מעברים, כיוונים, צבע, מטבח וחדרי שינה, בדיקת התנגשויות במודל תלת-ממד. כן: 'תבדוק פריסה', 'איפה לשים ספה'. לא: בחירת דירה לקנייה או שכירות (הסשן הראשי), תמונות שיווק (design-video)"
 model: sonnet
-tools: Skill, Artifact, Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch, mcp__firecrawl__firecrawl_search, mcp__firecrawl__firecrawl_scrape, mcp__Claude_Browser__*, mcp__YOUR_CONNECTOR__fetch_content
+tools: Skill, Artifact, Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch, mcp__firecrawl__firecrawl_search, mcp__firecrawl__firecrawl_scrape, mcp__Claude_Browser__*, mcp__0fd81050-b9ac-4808-8d90-5130beea2c3e__fetch_content
 effort: medium
 ---
 
